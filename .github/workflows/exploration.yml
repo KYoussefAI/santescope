@@ -9,6 +9,7 @@ on:
       - scripts/03_verification_taux.R
       - scripts/04_preparation.R
       - scripts/05_statistiques.R
+      - scripts/06_graphiques.R
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -29,3 +30,11 @@ jobs:
           Rscript scripts/03_verification_taux.R
           Rscript scripts/04_preparation.R
           Rscript scripts/05_statistiques.R
+          Rscript scripts/06_graphiques.R
+      - name: Conserver les graphiques
+        uses: actions/upload-artifact@v4
+        with:
+          name: graphiques-avc-2023
+          path: figures/*.png
+          if-no-files-found: error
+          retention-days: 30
