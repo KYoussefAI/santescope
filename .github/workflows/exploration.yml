@@ -10,6 +10,7 @@ on:
       - scripts/04_preparation.R
       - scripts/05_statistiques.R
       - scripts/06_graphiques.R
+      - scripts/07_taux_standardises.R
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -23,6 +24,7 @@ jobs:
       - name: Telecharger les donnees officielles
         run: |
           Rscript -e 'dir.create("data", showWarnings = FALSE); download.file("https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/accident-vasculaire-cerebral-incidence-hospitaliere-dep/exports/csv?lang=fr&use_labels=false", "data/avc_annual.csv", mode = "wb", method = "libcurl")'
+          Rscript -e 'download.file("https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/maladies-cardio-neuro-vasculaires-taux-standardises-dep/exports/csv?lang=fr&use_labels=false", "data/taux_standardises_dep.csv", mode = "wb", method = "libcurl")'
       - name: Explorer et analyser les donnees
         run: |
           Rscript scripts/01_exploration.R
@@ -31,6 +33,7 @@ jobs:
           Rscript scripts/04_preparation.R
           Rscript scripts/05_statistiques.R
           Rscript scripts/06_graphiques.R
+          Rscript scripts/07_taux_standardises.R
       - name: Conserver les graphiques
         uses: actions/upload-artifact@v4
         with:
