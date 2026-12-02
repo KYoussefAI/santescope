@@ -23,13 +23,14 @@ Le fichier annuel couvre la période 2012-2023. Les scripts permettent de :
 - conserver les données des adultes (18 ans et plus) ;
 - calculer les statistiques descriptives des taux départementaux en 2023, par tranche d'âge, sexe et type d'AVC ;
 - tracer deux graphiques comparant les médianes départementales selon l'âge et le sexe, pour les AVC ischémiques et hémorragiques ;
-- extraire les taux d'incidence standardisés par département pour la période 2021-2023.
+- extraire les taux d'incidence standardisés par département pour la période 2021-2023 ;
+- contrôler la correspondance entre les codes des départements et ceux du fond de carte de 2024.
 
-La représentation des différences géographiques et la cartographie sont les prochaines étapes.
+La cartographie des taux standardisés est la prochaine étape.
 
 ## Exécution
 
-Le projet utilise R, sans bibliothèque supplémentaire pour les scripts actuels.
+Les analyses utilisent R (sans bibliothèque supplémentaire pour les scripts actuels). Le contrôle géographique utilise Python 3 et sa bibliothèque standard.
 
 Télécharger le [fichier CSV annuel de Santé publique France](https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/accident-vasculaire-cerebral-incidence-hospitaliere-dep/exports/csv?lang=fr&use_labels=false) et l'enregistrer sous `data/avc_annual.csv`.
 
@@ -45,6 +46,7 @@ Rscript scripts/04_preparation.R
 Rscript scripts/05_statistiques.R
 Rscript scripts/06_graphiques.R
 Rscript scripts/07_taux_standardises.R
+python3 scripts/08_geographie.py
 ```
 
 Les tableaux préparés sont enregistrés dans `data/processed/`. Les graphiques sont créés dans `figures/` :
@@ -52,10 +54,12 @@ Les tableaux préparés sont enregistrés dans `data/processed/`. Les graphiques
 - `avc_ischemique_2023.png`
 - `avc_hemorragique_2023.png`
 
-Les deux images sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
+Le contrôle des départements produit `data/processed/avc_jointure_departements.csv`. Le fond de carte provient du [référentiel départemental 2024](https://www.data.gouv.fr/datasets/departements-administratifs-au-1er-janvier-2024) et est téléchargé lors de l'exécution.
+
+Les deux images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
 
 ## Limites
 
-Les taux étudiés concernent les hospitalisations pour 100 000 habitants des groupes considérés. Les taux standardisés de 2021-2023 sont des indicateurs distincts des taux annuels par âge et sexe. Les médianes des taux départementaux ne sont pas des taux nationaux. Certains groupes peuvent ne pas être présents dans les données : leur absence ne signifie pas un taux nul.
+Les taux étudiés concernent les hospitalisations pour 100 000 habitants des groupes considérés. Les taux standardisés de 2021-2023 sont des indicateurs distincts des taux annuels par âge et sexe. Les médianes des taux départementaux ne sont pas des taux nationaux. Certains groupes peuvent ne pas être présents dans les données : leur absence ne signifie pas un taux nul. Mayotte ne dispose pas d'un taux standardisé dans ce fichier ; elle ne doit pas être assimilée à un taux nul.
 
 Ce projet est destiné à l'apprentissage et ne constitue pas un outil clinique.

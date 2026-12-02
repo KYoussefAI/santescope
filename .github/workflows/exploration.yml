@@ -11,6 +11,7 @@ on:
       - scripts/05_statistiques.R
       - scripts/06_graphiques.R
       - scripts/07_taux_standardises.R
+      - scripts/08_geographie.py
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -39,5 +40,33 @@ jobs:
         with:
           name: graphiques-avc-2023
           path: figures/*.png
+          if-no-files-found: error
+          retention-days: 30
+      - name: Conserver les taux standardises
+        uses: actions/upload-artifact@v4
+        with:
+          name: taux-standardises-avc
+          path: data/processed/avc_taux_standardises_2021_2023.csv
+          if-no-files-found: error
+          retention-days: 30
+
+  geographie:
+    needs: exploration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer les taux
+        uses: actions/download-artifact@v4
+        with:
+          name: taux-standardises-avc
+          path: data/processed
+      - name: Verifier les codes departementaux
+        run: python3 scripts/08_geographie.py
+      - name: Conserver le tableau de correspondance
+        uses: actions/upload-artifact@v4
+        with:
+          name: correspondance-avc-departements
+          path: data/processed/avc_jointure_departements.csv
           if-no-files-found: error
           retention-days: 30

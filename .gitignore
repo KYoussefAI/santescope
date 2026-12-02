@@ -2,3 +2,4 @@ data/*.csv
 data/processed/
 .Rhistory
 .RData
+data/raw/
