@@ -12,6 +12,7 @@ on:
       - scripts/06_graphiques.R
       - scripts/07_taux_standardises.R
       - scripts/08_geographie.py
+      - scripts/09_carte.py
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -63,6 +64,19 @@ jobs:
           path: data/processed
       - name: Verifier les codes departementaux
         run: python3 scripts/08_geographie.py
+      - name: Installer matplotlib
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet matplotlib==3.10.7
+      - name: Tracer la carte
+        run: .venv/bin/python scripts/09_carte.py
+      - name: Conserver la carte
+        uses: actions/upload-artifact@v4
+        with:
+          name: carte-avc-2021-2023
+          path: figures/carte_avc_2021_2023.png
+          if-no-files-found: error
+          retention-days: 30
       - name: Conserver le tableau de correspondance
         uses: actions/upload-artifact@v4
         with:

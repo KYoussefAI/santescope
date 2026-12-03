@@ -24,13 +24,14 @@ Le fichier annuel couvre la période 2012-2023. Les scripts permettent de :
 - calculer les statistiques descriptives des taux départementaux en 2023, par tranche d'âge, sexe et type d'AVC ;
 - tracer deux graphiques comparant les médianes départementales selon l'âge et le sexe, pour les AVC ischémiques et hémorragiques ;
 - extraire les taux d'incidence standardisés par département pour la période 2021-2023 ;
-- contrôler la correspondance entre les codes des départements et ceux du fond de carte de 2024.
+- contrôler la correspondance entre les codes des départements et ceux du fond de carte de 2024 ;
+- représenter les taux standardisés sur une carte, avec des encarts pour les départements d'outre-mer.
 
-La cartographie des taux standardisés est la prochaine étape.
+La carte conserve Mayotte en données indisponibles, sans lui attribuer de taux.
 
 ## Exécution
 
-Les analyses utilisent R (sans bibliothèque supplémentaire pour les scripts actuels). Le contrôle géographique utilise Python 3 et sa bibliothèque standard.
+Les analyses utilisent R (sans bibliothèque supplémentaire pour les scripts actuels). Le contrôle géographique utilise Python 3 et sa bibliothèque standard. La carte nécessite également `matplotlib` (version 3.10.7).
 
 Télécharger le [fichier CSV annuel de Santé publique France](https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/accident-vasculaire-cerebral-incidence-hospitaliere-dep/exports/csv?lang=fr&use_labels=false) et l'enregistrer sous `data/avc_annual.csv`.
 
@@ -47,16 +48,18 @@ Rscript scripts/05_statistiques.R
 Rscript scripts/06_graphiques.R
 Rscript scripts/07_taux_standardises.R
 python3 scripts/08_geographie.py
+python3 scripts/09_carte.py
 ```
 
 Les tableaux préparés sont enregistrés dans `data/processed/`. Les graphiques sont créés dans `figures/` :
 
 - `avc_ischemique_2023.png`
 - `avc_hemorragique_2023.png`
+- `carte_avc_2021_2023.png`
 
 Le contrôle des départements produit `data/processed/avc_jointure_departements.csv`. Le fond de carte provient du [référentiel départemental 2024](https://www.data.gouv.fr/datasets/departements-administratifs-au-1er-janvier-2024) et est téléchargé lors de l'exécution.
 
-Les deux images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
+Les trois images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
 
 ## Limites
 
