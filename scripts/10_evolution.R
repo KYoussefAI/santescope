@@ -76,7 +76,7 @@ for (type in types) {
       lines(g$annee, g$taux_incidence, type = "b", pch = 15 + i,
             col = c("#2773A5", "#B45442")[i], lwd = 2)
     }
-    legend("topleft", legend = ages,
+    legend("topright", legend = ages,
            col = c("#2773A5", "#B45442"),
            lty = 1, pch = c(16, 17), lwd = 2, bty = "n")
   }
