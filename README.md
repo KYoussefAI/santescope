@@ -25,9 +25,10 @@ Le fichier annuel couvre la période 2012-2023. Les scripts permettent de :
 - tracer deux graphiques comparant les médianes départementales selon l'âge et le sexe, pour les AVC ischémiques et hémorragiques ;
 - extraire les taux d'incidence standardisés par département pour la période 2021-2023 ;
 - contrôler la correspondance entre les codes des départements et ceux du fond de carte de 2024 ;
-- représenter les taux standardisés sur une carte, avec des encarts pour les départements d'outre-mer.
+- représenter les taux standardisés sur une carte, avec des encarts pour les départements d'outre-mer ;
+- examiner l'évolution annuelle de l'incidence dans le Nord (2015-2023), séparément selon l'âge, le sexe et le type d'AVC.
 
-La carte conserve Mayotte en données indisponibles, sans lui attribuer de taux.
+La carte conserve Mayotte en données indisponibles, sans lui attribuer de taux. Le Nord est utilisé comme exemple local pour l'étude des évolutions, sans prétendre représenter l'ensemble du pays.
 
 ## Exécution
 
@@ -47,6 +48,7 @@ Rscript scripts/04_preparation.R
 Rscript scripts/05_statistiques.R
 Rscript scripts/06_graphiques.R
 Rscript scripts/07_taux_standardises.R
+Rscript scripts/10_evolution.R
 python3 scripts/08_geographie.py
 python3 scripts/09_carte.py
 ```
@@ -56,13 +58,15 @@ Les tableaux préparés sont enregistrés dans `data/processed/`. Les graphiques
 - `avc_ischemique_2023.png`
 - `avc_hemorragique_2023.png`
 - `carte_avc_2021_2023.png`
+- `evolution_nord_ischemique_2015_2023.png`
+- `evolution_nord_hemorragique_2015_2023.png`
 
 Le contrôle des départements produit `data/processed/avc_jointure_departements.csv`. Le fond de carte provient du [référentiel départemental 2024](https://www.data.gouv.fr/datasets/departements-administratifs-au-1er-janvier-2024) et est téléchargé lors de l'exécution.
 
-Les trois images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
+Les images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
 
 ## Limites
 
-Les taux étudiés concernent les hospitalisations pour 100 000 habitants des groupes considérés. Les taux standardisés de 2021-2023 sont des indicateurs distincts des taux annuels par âge et sexe. Les médianes des taux départementaux ne sont pas des taux nationaux. Certains groupes peuvent ne pas être présents dans les données : leur absence ne signifie pas un taux nul. Mayotte ne dispose pas d'un taux standardisé dans ce fichier ; elle ne doit pas être assimilée à un taux nul.
+Les taux étudiés concernent les hospitalisations pour 100 000 habitants des groupes considérés. Les taux standardisés de 2021-2023 sont des indicateurs distincts des taux annuels par âge et sexe. Les médianes des taux départementaux ne sont pas des taux nationaux. Certains groupes peuvent ne pas être présents dans les données : leur absence ne signifie pas un taux nul. Mayotte ne dispose pas d'un taux standardisé dans ce fichier ; elle ne doit pas être assimilée à un taux nul. Pour les évolutions annuelles, les groupes d'âge, de sexe et de type d'AVC ne sont pas regroupés : les cellules absentes ne peuvent pas être remplacées par des zéros.
 
 Ce projet est destiné à l'apprentissage et ne constitue pas un outil clinique.
