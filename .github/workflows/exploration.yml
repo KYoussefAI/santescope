@@ -14,6 +14,7 @@ on:
       - scripts/08_geographie.py
       - scripts/09_carte.py
       - scripts/10_evolution.R
+      - scripts/11_repartition.R
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -38,6 +39,7 @@ jobs:
           Rscript scripts/06_graphiques.R
           Rscript scripts/07_taux_standardises.R
           Rscript scripts/10_evolution.R
+          Rscript scripts/11_repartition.R
       - name: Conserver les graphiques
         uses: actions/upload-artifact@v4
         with:
@@ -54,6 +56,15 @@ jobs:
           path: |
             figures/evolution_nord_*.png
             data/processed/evolution_nord_2015_2023.csv
+          if-no-files-found: error
+          retention-days: 30
+      - name: Conserver la repartition des taux
+        uses: actions/upload-artifact@v4
+        with:
+          name: repartition-avc-2021-2023
+          path: |
+            figures/repartition_taux_standardises_2021_2023.png
+            data/processed/classement_avc_2021_2023.csv
           if-no-files-found: error
           retention-days: 30
       - name: Conserver les taux standardises
