@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[margin=2cm]{geometry}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{SantéScope}}\\[0.3cm]
+{\large Incidence hospitalière des accidents vasculaires cérébraux en France}\\[0.2cm]
+\textit{Analyse descriptive par département, âge et sexe}
+\end{center}
+
+\section*{1. Objectif et données}
+
+L'objectif est de décrire les différences d'incidence hospitalière des accidents
+vasculaires cérébraux (AVC) entre les départements français.
+L'étude utilise les données publiques de Santé publique France :
+les observations annuelles de 2012 à 2023 par âge, sexe et type d'AVC,
+et les taux d'incidence standardisés publiés pour la période 2021--2023.
+Les limites départementales de 2024 servent à réaliser la carte.
+
+Les taux sont exprimés pour 100\,000 habitants.
+Les résultats sont descriptifs : ils ne permettent pas d'expliquer
+les causes des différences observées.
+
+\section*{2. Résultats principaux}
+
+Les taux standardisés de 2021--2023 sont disponibles pour
+\textbf{100 départements}, dont 96 en métropole et quatre outre-mer.
+Mayotte (976) ne dispose pas de taux dans le fichier retenu.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+\textbf{Indicateur} & \textbf{Taux pour 100\,000}\\
+\hline
+Premier quartile départemental & 215,67\\
+Médiane départementale & 224,43\\
+Troisième quartile départemental & 237,93\\
+Minimum : Haute-Corse (2B) & 187,41\\
+Maximum : La Réunion (974) & 383,76\\
+\hline
+\end{tabular}
+\end{center}
+
+Chaque département a le même poids dans ces résumés.
+La médiane départementale ne constitue donc \textbf{pas un taux national}.
+
+Pour l'année 2023, les taux ont été décrits séparément pour
+\textbf{20 groupes} : cinq tranches d'âge adultes, deux sexes et
+deux types d'AVC (ischémique ou hémorragique).
+Les figures présentent les médianes des départements disponibles
+pour chaque groupe.
+
+Un exemple d'évolution annuelle a également été étudié dans le
+\textbf{Nord (59)}, de 2015 à 2023, avec 72 observations.
+Les groupes d'âge, les sexes et les types d'AVC restent distincts.
+Cet exemple local n'est pas représentatif de la France entière.
+
+\section*{3. Limites}
+
+L'indicateur concerne les hospitalisations : il ne mesure pas
+tous les AVC survenus dans la population, ni nécessairement
+les premiers AVC des patients.
+Des groupes peuvent être absents des fichiers ; leur absence
+ne signifie pas un taux nul.
+Les taux annuels par groupe ne sont pas comparables directement
+aux taux standardisés de 2021--2023.
+Aucun regroupement des dénominateurs par type d'AVC n'est effectué.
+La carte décrit des écarts territoriaux, sans conclusion causale
+ni test de significativité.
+
+\section*{4. Sources}
+
+Santé publique France, portail Odissé : incidence hospitalière des AVC
+et taux standardisés départementaux. Référentiel des départements
+français de 2024 (Sandre).
+Les données et figures sont vérifiées à l'exécution des scripts du projet.
+
+\clearpage
+\section*{5. Répartition géographique}
+
+\begin{center}
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/carte_avc_2021_2023.png}
+
+{\small \textbf{Figure 1.} Taux standardisés départementaux (2021--2023).
+Mayotte est indiquée comme donnée indisponible.}
+
+\vspace{0.35cm}
+
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/repartition_taux_standardises_2021_2023.png}
+
+{\small \textbf{Figure 2.} Classement des 100 départements selon
+leur taux standardisé.}
+\end{center}
+
+\clearpage
+\section*{6. Comparaisons en 2023}
+
+\begin{center}
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/avc_ischemique_2023.png}
+
+{\small \textbf{Figure 3.} AVC ischémiques : médianes des taux départementaux
+selon l'âge et le sexe.}
+
+\vspace{0.35cm}
+
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/avc_hemorragique_2023.png}
+
+{\small \textbf{Figure 4.} AVC hémorragiques : médianes des taux départementaux
+selon l'âge et le sexe.}
+\end{center}
+
+\clearpage
+\section*{7. Évolution annuelle dans le Nord}
+
+\begin{center}
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/evolution_nord_ischemique_2015_2023.png}
+
+{\small \textbf{Figure 5.} AVC ischémiques dans le Nord (59),
+par âge et sexe, de 2015 à 2023.}
+
+\vspace{0.35cm}
+
+\includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{figures/evolution_nord_hemorragique_2015_2023.png}
+
+{\small \textbf{Figure 6.} AVC hémorragiques dans le Nord (59),
+par âge et sexe, de 2015 à 2023.}
+\end{center}
+
+\end{document}

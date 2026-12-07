@@ -3,3 +3,9 @@ data/processed/
 .Rhistory
 .RData
 data/raw/
+figures/
+rapport/*.pdf
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+.venv/

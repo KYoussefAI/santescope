@@ -16,6 +16,10 @@ on:
       - scripts/10_evolution.R
       - scripts/11_repartition.R
       - scripts/12_bilan.R
+      - scripts/13_verification.py
+      - rapport/rapport.tex
+      - README.md
+      - .gitignore
       - docs/resultats_et_limites.md
       - .github/workflows/exploration.yml
   workflow_dispatch:
@@ -77,6 +81,13 @@ jobs:
           path: data/processed/bilan_resultats.txt
           if-no-files-found: error
           retention-days: 30
+      - name: Regrouper les cinq figures de l'analyse
+        uses: actions/upload-artifact@v4
+        with:
+          name: figures-avc-pour-rapport
+          path: figures/*.png
+          if-no-files-found: error
+          retention-days: 30
       - name: Conserver les taux standardises
         uses: actions/upload-artifact@v4
         with:
@@ -88,7 +99,7 @@ jobs:
   geographie:
     needs: exploration
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Recuperer les taux
@@ -116,5 +127,28 @@ jobs:
         with:
           name: correspondance-avc-departements
           path: data/processed/avc_jointure_departements.csv
+          if-no-files-found: error
+          retention-days: 30
+      - name: Recuperer les autres figures
+        uses: actions/download-artifact@v4
+        with:
+          name: figures-avc-pour-rapport
+          path: figures
+      - name: Installer LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended
+      - name: Compiler le rapport
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=rapport rapport/rapport.tex > rapport/compilation.log || { cat rapport/compilation.log; exit 1; }
+      - name: Verifier le rapport et les figures
+        run: python3 scripts/13_verification.py
+      - name: Conserver le rapport PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-santescope
+          path: |
+            rapport/rapport.pdf
+            rapport/rapport.tex
           if-no-files-found: error
           retention-days: 30
