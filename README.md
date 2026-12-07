@@ -27,9 +27,14 @@ Le fichier annuel couvre la période 2012-2023. Les scripts permettent de :
 - contrôler la correspondance entre les codes des départements et ceux du fond de carte de 2024 ;
 - représenter les taux standardisés sur une carte, avec des encarts pour les départements d'outre-mer ;
 - examiner l'évolution annuelle de l'incidence dans le Nord (2015-2023), séparément selon l'âge, le sexe et le type d'AVC ;
-- classer les départements selon leur taux standardisé et représenter la distribution des taux pour 2021-2023.
+- classer les départements selon leur taux standardisé et représenter la distribution des taux pour 2021-2023 ;
+- vérifier les principaux résultats descriptifs et préciser leurs limites d'interprétation.
 
 La carte conserve Mayotte en données indisponibles, sans lui attribuer de taux. Le Nord est utilisé comme exemple local pour l'étude des évolutions, sans prétendre représenter l'ensemble du pays.
+
+## Résultats et interprétation
+
+Les principaux chiffres, les comparaisons réalisées et leurs limites sont présentés dans [Résultats descriptifs et limites](docs/resultats_et_limites.md). Les valeurs du bilan sont contrôlées par `scripts/12_bilan.R`.
 
 ## Exécution
 
@@ -51,6 +56,7 @@ Rscript scripts/06_graphiques.R
 Rscript scripts/07_taux_standardises.R
 Rscript scripts/10_evolution.R
 Rscript scripts/11_repartition.R
+Rscript scripts/12_bilan.R
 python3 scripts/08_geographie.py
 python3 scripts/09_carte.py
 ```
@@ -64,7 +70,7 @@ Les tableaux préparés sont enregistrés dans `data/processed/`. Les graphiques
 - `evolution_nord_hemorragique_2015_2023.png`
 - `repartition_taux_standardises_2021_2023.png`
 
-Le classement des taux standardisés est enregistré dans `data/processed/classement_avc_2021_2023.csv`. Le contrôle des départements produit `data/processed/avc_jointure_departements.csv`. Le fond de carte provient du [référentiel départemental 2024](https://www.data.gouv.fr/datasets/departements-administratifs-au-1er-janvier-2024) et est téléchargé lors de l'exécution.
+Le bilan récapitulatif est enregistré dans `data/processed/bilan_resultats.txt`. Le classement des taux standardisés est enregistré dans `data/processed/classement_avc_2021_2023.csv`. Le contrôle des départements produit `data/processed/avc_jointure_departements.csv`. Le fond de carte provient du [référentiel départemental 2024](https://www.data.gouv.fr/datasets/departements-administratifs-au-1er-janvier-2024) et est téléchargé lors de l'exécution.
 
 Les images et les tableaux de vérification sont aussi disponibles dans les fichiers joints aux exécutions de [GitHub Actions](https://github.com/KYoussefAI/santescope/actions).
 

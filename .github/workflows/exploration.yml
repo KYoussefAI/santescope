@@ -15,6 +15,8 @@ on:
       - scripts/09_carte.py
       - scripts/10_evolution.R
       - scripts/11_repartition.R
+      - scripts/12_bilan.R
+      - docs/resultats_et_limites.md
       - .github/workflows/exploration.yml
   workflow_dispatch:
 
@@ -40,6 +42,7 @@ jobs:
           Rscript scripts/07_taux_standardises.R
           Rscript scripts/10_evolution.R
           Rscript scripts/11_repartition.R
+          Rscript scripts/12_bilan.R
       - name: Conserver les graphiques
         uses: actions/upload-artifact@v4
         with:
@@ -65,6 +68,13 @@ jobs:
           path: |
             figures/repartition_taux_standardises_2021_2023.png
             data/processed/classement_avc_2021_2023.csv
+          if-no-files-found: error
+          retention-days: 30
+      - name: Conserver le bilan descriptif
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilan-avc
+          path: data/processed/bilan_resultats.txt
           if-no-files-found: error
           retention-days: 30
       - name: Conserver les taux standardises
