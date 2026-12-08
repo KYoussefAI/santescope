@@ -1,0 +1,42 @@
+name: Publier le rapport PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publier_rapport.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperer le rapport compile et valide
+        uses: actions/download-artifact@v4
+        with:
+          name: rapport-santescope
+          run-id: 47942442206
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: rapport
+
+      - name: Verifier le PDF
+        run: |
+          test -s rapport/rapport.pdf
+          echo 'be869eaf4f97f8cb092aa3ea05b2bfaa7afe8990390c35b1e00092b56fc9e0ee  rapport/rapport.pdf' | sha256sum -c -
+
+      - name: Ajouter le rapport au depot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f rapport/rapport.pdf
+          if git diff --cached --quiet; then
+            echo 'Rapport deja publie.'
+            exit 0
+          fi
+          git commit -m 'Publier le rapport final en PDF'
+          git push origin HEAD:main
